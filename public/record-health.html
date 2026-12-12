@@ -29,65 +29,37 @@
         <a href="#" onclick="logout(); return false;" class="flex items-center gap-3 px-4 py-3 text-red-400">🚪 ออกจากระบบ</a>
     </aside>
 
-    <!-- Main Form Content -->
-    <main class="flex-1 p-8">
-        <div class="max-w-3xl bg-white p-8 rounded-2xl shadow-sm mx-auto">
-            <h2 class="text-xl font-bold text-gray-800 border-b pb-4 mb-6">บันทึกข้อมูลสุขภาพของฉัน</h2>
-            
-            <p id="formMsg" class="hidden mb-4 text-sm px-4 py-2 rounded-xl"></p>
-
-            <form id="healthForm" class="space-y-6">
-                <!-- Row 1: Search Patient -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="md:col-span-2">
-                        <label class="block text-sm text-gray-600 mb-1">ชื่อ-นามสกุล</label>
-                        <input type="text" id="fFullname" placeholder="นายสมชาย รักสุข" class="w-full px-4 py-2 border rounded-xl bg-slate-100 text-gray-500" required readonly>
+    <main class="health-main">
+        <div class="health-shell">
+            <a class="health-back" href="dashboard-emp.html">← กลับหน้าหลัก</a>
+            <header class="health-header">
+                <div><h1>บันทึกข้อมูลสุขภาพ</h1><p>จดบันทึกผลตรวจของคุณ เพื่อดูข้อมูลย้อนหลังได้ในที่เดียว</p></div>
+                <span class="health-header-tag">ข้อมูลสุขภาพของฉัน</span>
+            </header>
+            <p id="formMsg" class="hidden form-message" role="status" aria-live="polite"></p>
+            <form id="healthForm" class="health-form">
+                <section class="form-section">
+                    <div class="section-heading"><div><h2>ข้อมูลผู้รับการตรวจ</h2><p>ข้อมูลที่มีเครื่องหมาย * จำเป็นต้องกรอก</p></div></div>
+                    <div class="form-grid">
+                        <div><label for="fFullname">ชื่อ-นามสกุล *</label><input id="fFullname" type="text" required readonly></div>
+                        <div><label for="fIdcard">เลขบัตรประชาชน *</label><input id="fIdcard" type="text" inputmode="numeric" autocomplete="off" maxlength="17" pattern="(?:[0-9]{13}|[0-9]-[0-9]{4}-[0-9]{5}-[0-9]{2}-[0-9])" title="กรอกเลขบัตรประชาชน 13 หลัก" placeholder="เลขบัตรประชาชน 13 หลัก" required><small>กรอก 13 หลัก โดยมีหรือไม่มีขีดก็ได้</small></div>
+                        <div><label for="fDate">วันที่ตรวจ *</label><input id="fDate" type="date" required></div>
                     </div>
-                    <div>
-                        <label class="block text-sm text-gray-600 mb-1">เลขบัตรประชาชน</label>
-                        <input type="text" id="fIdcard" placeholder="กรอกเลขบัตรประชาชน" class="w-full px-3 py-2 border rounded-xl text-sm" required>
+                </section>
+                <section class="form-section">
+                    <div class="section-heading"><div><h2>ผลการตรวจสุขภาพ</h2><p>กรอกค่าตามผลตรวจล่าสุดของคุณ</p></div></div>
+                    <div class="form-grid">
+                        <div><label for="fWeight">น้ำหนัก (กก.) *</label><input id="fWeight" type="number" min="20" max="250" step="any" placeholder="เช่น 65" required><small>ระหว่าง 20–250 กก.</small></div>
+                        <div><label for="fHeight">ส่วนสูง (ซม.) *</label><input id="fHeight" type="number" min="80" max="230" step="any" placeholder="เช่น 170" required><small>ระหว่าง 80–230 ซม.</small></div>
                     </div>
-                </div>
-
-                <!-- Row 2: Vitals -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block text-sm text-gray-600 mb-1">วันที่ตรวจ</label>
-                        <input type="date" id="fDate" class="w-full px-4 py-2 border rounded-xl" required>
+                    <div class="bmi-panel" aria-live="polite"><div><strong>ดัชนีมวลกาย (BMI)</strong><p id="bmiDescription">กรอกน้ำหนักและส่วนสูงเพื่อคำนวณอัตโนมัติ</p></div><output id="bmiValue" for="fWeight fHeight">—</output></div>
+                    <div class="form-grid">
+                        <div><label for="fBp">ความดันโลหิต (mmHg) *</label><input id="fBp" type="text" inputmode="text" pattern="[0-9]{2,3}/[0-9]{2,3}" title="กรอกในรูปแบบ 120/80" placeholder="เช่น 120/80" required></div>
+                        <div><label for="fSugar">น้ำตาลในเลือด (mg/dL) *</label><input id="fSugar" type="number" min="40" max="500" step="any" placeholder="เช่น 110" required><small>ระหว่าง 40–500 mg/dL</small></div>
+                        <div class="form-wide"><label for="fNote">หมายเหตุ <span>(ไม่บังคับ)</span></label><textarea id="fNote" placeholder="เพิ่มรายละเอียดที่ต้องการจดจำ" rows="3"></textarea></div>
                     </div>
-                    <div>
-                        <label class="block text-sm text-gray-600 mb-1">น้ำหนัก (kg)</label>
-                        <input type="number" id="fWeight" placeholder="65" class="w-full px-4 py-2 border rounded-xl" required>
-                    </div>
-                    <div>
-                        <label class="block text-sm text-gray-600 mb-1">ส่วนสูง (cm)</label>
-                        <input type="number" id="fHeight" placeholder="170" class="w-full px-4 py-2 border rounded-xl" required>
-                    </div>
-                </div>
-
-                <!-- Row 3: BP & Sugar -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm text-gray-600 mb-1">ความดันโลหิต (mmHg)</label>
-                        <input type="text" id="fBp" placeholder="120/80" class="w-full px-4 py-2 border rounded-xl" required>
-                    </div>
-                    <div>
-                        <label class="block text-sm text-gray-600 mb-1">น้ำตาลในเลือด (mg/dL)</label>
-                        <input type="number" id="fSugar" placeholder="110" class="w-full px-4 py-2 border rounded-xl" required>
-                    </div>
-                </div>
-
-                <!-- Row 4: Note -->
-                <div>
-                    <label class="block text-sm text-gray-600 mb-1">หมายเหตุ</label>
-                    <textarea id="fNote" placeholder="กรอกหมายเหตุ (ถ้ามี)" rows="3" class="w-full px-4 py-2 border rounded-xl"></textarea>
-                </div>
-
-                <!-- Buttons -->
-                <div class="flex justify-end gap-3 pt-4">
-                    <button type="button" onclick="history.back()" class="px-6 py-2 border rounded-xl text-gray-600 hover:bg-slate-100">ยกเลิก</button>
-                    <button type="submit" class="px-6 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 shadow-md">บันทึกข้อมูล</button>
-                </div>
+                </section>
+                <div class="form-actions"><a href="dashboard-emp.html">ยกเลิก</a><button type="submit">บันทึกข้อมูลสุขภาพ</button></div>
             </form>
         </div>
     </main>
@@ -101,7 +73,18 @@
             document.getElementById('fFullname').removeAttribute('readonly');
             document.getElementById('fFullname').classList.remove('bg-slate-100', 'text-gray-500');
         }
+        if (currentUser && currentUser.idcard) document.getElementById('fIdcard').value = currentUser.idcard;
         document.getElementById('fDate').valueAsDate = new Date();
+        function updateBmi() {
+            const weight = document.getElementById('fWeight');
+            const height = document.getElementById('fHeight');
+            const valid = weight.value && height.value && weight.validity.valid && height.validity.valid;
+            const bmi = valid ? calcBmi(weight.value, height.value) : null;
+            document.getElementById('bmiValue').textContent = bmi === null ? '—' : bmi.toFixed(1);
+            document.getElementById('bmiDescription').textContent = bmi === null ? 'กรอกน้ำหนักและส่วนสูงเพื่อคำนวณอัตโนมัติ' : `ผลเบื้องต้น: ${bmiStatus(bmi).label}`;
+        }
+        document.getElementById('fWeight').addEventListener('input', updateBmi);
+        document.getElementById('fHeight').addEventListener('input', updateBmi);
 
         document.getElementById('healthForm').addEventListener('submit', async function (e) {
             e.preventDefault();
@@ -130,7 +113,9 @@
                 if (currentUser && currentUser.role === 'employee') {
                     document.getElementById('fFullname').value = currentUser.fullname || '';
                 }
+                if (currentUser && currentUser.idcard) document.getElementById('fIdcard').value = currentUser.idcard;
                 document.getElementById('fDate').valueAsDate = new Date();
+                updateBmi();
             } catch (error) {
                 msg.textContent = error.message;
                 msg.className = 'anim-slide-down mb-4 text-sm px-4 py-2 rounded-xl bg-red-50 text-red-700 border border-red-100';

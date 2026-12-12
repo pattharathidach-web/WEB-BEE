@@ -149,7 +149,7 @@ function validateRecord(payload) {
   const errors = [];
 
   if (record.fullname.length < 2) errors.push('กรุณากรอกชื่อ-นามสกุล');
-  if (record.idcard.length < 10) errors.push('กรุณากรอกเลขบัตรประชาชนให้ถูกต้อง');
+  if (!/^(?:\d{13}|\d-\d{4}-\d{5}-\d{2}-\d)$/.test(record.idcard)) errors.push('กรุณากรอกเลขบัตรประชาชน 13 หลัก');
   if (!record.date) errors.push('กรุณาเลือกวันที่ตรวจ');
   if (!record.weight || record.weight < 20 || record.weight > 250) errors.push('น้ำหนักควรอยู่ระหว่าง 20-250 kg');
   if (!record.height || record.height < 80 || record.height > 230) errors.push('ส่วนสูงควรอยู่ระหว่าง 80-230 cm');
@@ -314,7 +314,7 @@ function validateUser(payload, isUpdate = false) {
   if (!isUpdate && user.password.length < 4) errors.push('รหัสผ่านอย่างน้อย 4 ตัว');
   if (!['admin', 'nurse', 'employee'].includes(user.role)) errors.push('ยศต้องเป็น admin, nurse หรือ employee');
   if (user.fullname.length < 2) errors.push('กรุณากรอกชื่อ-นามสกุล');
-  if (user.role === 'employee' && user.idcard.length < 10) errors.push('พนักงานต้องมีเลขบัตรประชาชน');
+  if (!/^(?:\d{13}|\d-\d{4}-\d{5}-\d{2}-\d)$/.test(user.idcard)) errors.push('กรุณากรอกเลขบัตรประชาชน 13 หลัก');
   user.roleLabel = roleLabel(user.role);
   return { user, errors };
 }

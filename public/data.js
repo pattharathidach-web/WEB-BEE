@@ -53,7 +53,7 @@ async function getHealthSummary(params) {
 function calcBmi(weightKg, heightCm) {
   const weight = Number(weightKg);
   const height = Number(heightCm);
-  if (!weight || !height) return null;
+  if (!Number.isFinite(weight) || !Number.isFinite(height) || weight <= 0 || height <= 0) return null;
   const meters = height / 100;
   return Math.round((weight / (meters * meters)) * 10) / 10;
 }
