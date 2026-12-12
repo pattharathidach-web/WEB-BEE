@@ -133,3 +133,44 @@ body > main button { cursor:pointer; }
   .form-actions button { flex:1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+/* Refined shared interface */
+body { line-height:1.55; }
+body > aside { background:linear-gradient(180deg,#164c3b,#103c30) !important; box-shadow:5px 0 25px rgba(19,62,46,.08); }
+body > aside nav a { border-radius:12px; transition:background .18s,color .18s,transform .18s; }
+body > aside nav a:hover { transform:translateX(2px); }
+body > main header { box-shadow:0 5px 22px rgba(29,67,49,.045) !important; }
+body > main section.bg-white, body > main .bg-white.rounded-2xl { border-color:#e0ebe3; box-shadow:0 5px 22px rgba(29,67,49,.045); }
+body > main button, body > main input, body > main select, body > main textarea { transition:border-color .18s,box-shadow .18s,background-color .18s; }
+body > main button:focus-visible, body > main a:focus-visible, #loginCard button:focus-visible { outline:3px solid #71ba92; outline-offset:3px; }
+body > main input:not([type="checkbox"]):not([type="radio"]), body > main select { min-height:42px; }
+body > main input[readonly] { background:#f2f6f2; }
+body > main table { border-collapse:collapse; }
+body > main th { white-space:nowrap; letter-spacing:.01em; }
+body > main tbody tr { transition:background-color .15s; }
+body > main tbody tr:hover { background:#f5faf5; }
+#loginCard { border-radius:24px; }
+#loginCard input { min-height:46px; border-color:#cadbd0; }
+#loginCard input:focus { outline:2px solid #16835b; outline-offset:2px; }
+.admin-main > div.grid { align-items:start; }
+.admin-section-heading { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:24px; }
+.admin-section-heading h2 { color:#193f32; font-size:20px; font-weight:700; }
+.admin-section-heading p, .admin-subtitle { color:#71877a; font-size:13px; margin-top:3px; }
+.admin-section-heading > span { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; background:#e9f4e9; color:#25734e; font-size:25px; flex-shrink:0; }
+#userForm label { display:block; color:#405c4e; font-size:14px; font-weight:600; margin-bottom:6px; }
+#userForm input, #userForm select { width:100%; min-width:0; border:1px solid #cadbd0; border-radius:11px; padding:10px 12px; font:inherit; font-size:14px; }
+#userForm input::placeholder { color:#98aa9e; }
+#userForm button { min-height:44px; font-weight:600; }
+.admin-name-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.required-mark { color:#c45050; }
+.field-error { color:#b83d3d; font-size:12px; margin-top:4px; }
+#userForm input[aria-invalid="true"] { border-color:#d65a5a; background:#fffafa; }
+.admin-scroll-hint { display:none; color:#71877a; font-size:12px; margin-bottom:8px; }
+@media (max-width:767px) {
+  body > aside { box-shadow:none; }
+  body > aside nav a:hover { transform:none; }
+  .admin-main > div.grid { gap:16px; }
+  .admin-scroll-hint { display:block; }
+  #siteHelpButton { padding:8px 11px !important; font-size:13px !important; }
+}
+@media (max-width:390px) { .admin-name-grid { grid-template-columns:1fr; } }
