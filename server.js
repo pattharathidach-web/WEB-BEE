@@ -312,7 +312,7 @@ function validateUser(payload, isUpdate = false) {
   const errors = [];
   if (!/^[a-z0-9._-]{3,30}$/.test(user.username)) errors.push('Username ต้องเป็นอังกฤษ/ตัวเลข 3-30 ตัว');
   if (!isUpdate && user.password.length < 4) errors.push('รหัสผ่านอย่างน้อย 4 ตัว');
-  if (!['admin', 'nurse', 'employee'].includes(user.role)) errors.push('ยศต้องเป็น admin, nurse หรือ employee');
+  if (!['admin', 'nurse', 'employee'].includes(user.role)) errors.push('สิทธิ์การใช้งานต้องเป็น admin, nurse หรือ employee');
   if (user.fullname.length < 2) errors.push('กรุณากรอกชื่อ-นามสกุล');
   if (!/^(?:\d{13}|\d-\d{4}-\d{5}-\d{2}-\d)$/.test(user.idcard)) errors.push('กรุณากรอกเลขบัตรประชาชน 13 หลัก');
   user.roleLabel = roleLabel(user.role);
